@@ -1,0 +1,190 @@
+*{
+    box-sizing: border-box;
+}
+
+body{
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    font-family: sans-serif;
+    color: black;
+}
+
+.nav{
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    border-bottom: 1px solid rgba(29, 28, 28, 0.186);
+}
+
+.section{
+    padding: 30px;
+}
+
+.section h1{
+    font-size: 50px;
+}
+
+.folderview{
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 30px;
+    font-size: large;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.397);
+    margin-bottom: 10px;
+}
+
+#modalbackdrop{
+    display: flex;
+    justify-content: center;
+}
+
+.modal{
+    padding: 20px;
+    border-radius: 10px;
+    background-color: bisque;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 300px;
+    width: 200px;
+}
+
+.btn{
+    padding: 10px;
+    border: none;
+    outline: none;
+    border-radius: 10px;
+    background-color: black;
+    color: aliceblue;
+    cursor: pointer;
+}
+
+input{
+    border: none;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.fol{
+    font: 11px;
+}
+
+.foldergrid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding-top: 25px;
+}
+
+.folder-card{
+    position: relative;
+    min-height: 210px;
+    background-color: aliceblue;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+}
+
+.remove-folder{
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    background: transparent;
+    border: none;
+    font: 22px;
+    color: aquamarine;
+}
+
+.sectionlabel{
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid black;
+}
+
+
+.section-label{
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 12px;
+
+}
+
+.link-list{
+    padding-top: 10px;
+}
+
+.link-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.link-info{
+    min-width: 0;
+}
+
+.link-info a{
+    color: black;
+    overflow-wrap: anywhere;
+}
+
+.remove-link{
+    flex-shrink: 0;
+}
+
+.empty-state{
+    text-align: center;
+}
+
+.modal-backdrop{
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal{
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.modalheading{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+}
+
+.modalheading .btn{
+    background: rgb(255, 255, 255);
+    border: none;
+    font-size: 40px;
+    color: black;
+}
+
+.folderfield, #linkfields label{
+    display: block;
+
+}
+
+.folderfield input, #linkfields input{
+    width: 100%;
+    padding: 15px;
+
+}
+
+
+.modalaction{
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
