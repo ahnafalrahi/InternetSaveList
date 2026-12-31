@@ -10,6 +10,14 @@ body{
     color: black;
 }
 
+h1,h2{
+    font-family: "Poppins" sans-serif;
+}
+
+.logo{
+    font-size: 21px;
+}
+
 .nav{
     display: flex;
     justify-content: space-between;
@@ -18,21 +26,33 @@ body{
 }
 
 .section{
-    padding: 30px;
+    padding: 80px 80px 20px 80px;
 }
+
+.btn:hover{
+    background-color: rgb(40, 40, 40);
+}
+
+.sech1{
+    border-bottom: 1px solid rgba(0, 0, 0, 0.185);
+}
+
 
 .section h1{
     font-size: 50px;
 }
 
-.folderview{
+.foli{
+    /* padding: 190px; */
     width: 100%;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    gap: 20px;
+    /* align-items: center; */
     padding: 30px;
     font-size: large;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.397);
-    margin-bottom: 10px;
+    /* border-bottom: 1px solid rgba(0, 0, 0, 0.397); */
+    /* margin-bottom: 10px; */
 }
 
 #modalbackdrop{
@@ -43,7 +63,7 @@ body{
 .modal{
     padding: 20px;
     border-radius: 10px;
-    background-color: bisque;
+    background-color: rgb(210, 232, 254);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -62,7 +82,7 @@ body{
 }
 
 input{
-    border: none;
+    border: 1px solid black;
     padding: 10px;
     border-radius: 10px;
 }
@@ -76,8 +96,12 @@ input{
     grid-template-columns: repeat(8, 1fr);
     gap: 20px;
     padding-top: 25px;
-    padding: 30px;
+    padding-left:140px;
 }
+
+
+
+
 
 .folder-card{
     padding: 30px;
@@ -85,11 +109,18 @@ input{
     position: relative;
     width: 200px;
     min-height: 210px;
-    background-color: rgb(147, 204, 255);
+    background-color: rgb(161, 211, 254);
+    /* box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.322); */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     cursor: pointer;
+}
+
+.folder-card:hover{
+    background-color: rgb(97, 181, 255);
+    transition: 0.1s;
+
 }
 
 .remove-folder{
@@ -118,6 +149,16 @@ input{
 
 }
 
+.section-label{
+    margin-top: 20px;
+}
+
+.linklisting{
+    padding: 120px;
+}
+
+
+
 .link-list{
     padding-top: 10px;
 }
@@ -126,6 +167,7 @@ input{
     display: flex;
     justify-content: space-between;
     align-items: center;
+    /* padding: 100px; */
 }
 
 .link-info{
@@ -139,6 +181,14 @@ input{
 
 .remove-link{
     flex-shrink: 0;
+    background: rgb(29, 29, 29);
+    border: none;
+    font-size: 14px;
+    color: rgb(234, 234, 234);
+    padding: 10px;
+    border-radius: 10px;
+    cursor: pointer;
+
 }
 
 .empty-state{
@@ -199,3 +249,13 @@ input{
     margin-top: 25px;
 }
 
+
+.closebutton{
+    padding: 10px;
+    border: none;
+    color: aliceblue;
+    background-color: black;
+    border-radius: 10px;
+    margin-left: 120px;
+    cursor: pointer;
+}

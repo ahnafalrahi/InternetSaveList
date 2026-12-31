@@ -3,6 +3,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InternetSaveList</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -20,23 +21,25 @@
     </nav>
 
     <main class="page">
-        <section class="section">
+        <section class="section sech1">
             <h1>Your Folders.</h1>
             <p>Keep the useful corners of the internet in one place.</p>
             <button class="btn button-light hidden" id="addLinkBtn">+ Add a Link</button>
         </section>
 
         <section id="folderview">
-            <div class="fol">folder</div>
+            <div class="foli">
+            <div class="fol">Folders count :</div>
             <div class="sectionlabel"><span class="foldercount">0 folder</span></div>
+        </div>
             <div class="foldergrid" id="foldergrid"></div>
             <!-- <div class="emptyicon">+</div> -->
             <!-- <h2>folder shelf is empty</h2> -->
             <!-- <p>create a folder to start saving you links</p> -->
         </section>
 
-        <section id="linkview" class="hidden">
-            <button class="btn button-light" id="backBtn" type="button">back to folders</button>
+        <section id="linkview" class="linklisting hidden">
+            <button class="btn button-light" id="backBtn" type="button">← back to folders</button>
             <div class="section-label"><span id="slinksectionlabel">Saved links</span>
                 <span id="linkcount">0 links</span></div>
                 <div class="link-list" id="linklist"></div>
@@ -59,15 +62,15 @@
             
             <div class="modalheading">
                 <div class="modaltittle">
-                    <h2 class="modalTitle">new folder</h2>
+                    <h2 class="modalTitle">New Folder</h2>
                 </div>
-                <button class="btn" type="button" id="closeBtn">×</button>
+                <button class="closebutton" type="button" id="closeBtn">×</button>
             </div>
 
             <form id="formview">
                 <div class="folderfield" id="folderfields">
-                    <label for="foldername">foldername</label>
-                    <input id="foldername" maxlength="32" placeholder="youtbe,insta...." >
+                    <label for="foldername">Folder Name</label>
+                    <input id="foldername" maxlength="32" placeholder="youtube,insta....e.t.c" >
                 </div>
 
                 <div id="linkfields" class="hidden">
