@@ -14,7 +14,7 @@ const linkurl = document.getElementById("linkurl")
 const folderFields = document.getElementById("folderfields")
 const linkfields = document.getElementById("linkfields")
 
-const foldergrid = document.getElementById("folderfields")
+const foldergrid = document.getElementById("foldergrid")
 const linkview = document.getElementById("linkview")
 const folderview = document.getElementById("folderview")
 
@@ -27,6 +27,10 @@ const searchinput = document.getElementById("searchInput")
 let folders = JSON.parse(localStorage.getItem("folders")) || [];
 let activefolder = null;
 let modalMode = "folder"
+
+function saveData(){
+    localStorage.setItem("folders", JSON.stringify(folders));
+}
 
 
 
@@ -60,18 +64,18 @@ addLinkBtn.addEventListener("click", ()=>{
 })
 
 closeBtn.addEventListener("click", closeModal);
-cancelBtn.addEventListener("click",closeModal)
+cancelBtn.addEventListener("click", closeModal);
 
-form.addEventListener("sumbit",(e)=>{
+form.addEventListener("submit",(e)=>{
     e.preventDefault();
     if (modalMode === "folder"){
-        const name = foldername.ariaValueMax.trim();
+        const name = foldername.value.trim();
         if(!name)return;
 
-        const exits = folders.some(folder=>
-            folder.name.toLowerCase()=== name.toLocaleLowerCase()
+        const exists = folders.some(folder=>
+            folder.name.toLowerCase() === name.toLocaleLowerCase()
         )
-        if(exits){
+        if(exists){
             alert("folder already exits")
             return
         }
@@ -80,34 +84,38 @@ form.addEventListener("sumbit",(e)=>{
             links: []
         };
         folders.push(newFolder)
-        // saveData()
-        // renderfolders()
-        //closemodal()
+        saveData()
+        renderfolders()
+        closeModal()
     }else{
-        const title = linktitle.ariaValueMax.trim();
-        let url = linkurl.ariaValueMax.trim();
+        const title = linktitle.value.trim();
+        let url = linkurl.value.trim();
         if (!title || !url) return;
+
+         if(!/^https?:\/\//i.test(url)){
+            url = "https://" + url;
+         }
         
         const folder = folders.find(folder =>
             folder.id === activefolder        
     )
 
     if(!folder) return;
-    folder.link.push({
+    folder.links.push({
         id: Date.now(),
         title: title,
         url: url
     });
 
-    // saveData()
-        // renderfolders()
-        //closemodal()
+        saveData()
+        renderlinks()
+        closeModal()
 
     }
 })
 
 function renderfolders(){
-    const search = searchinput.ariaValueMax.toLocaleLowerCase();
+    const search = searchinput.value.toLowerCase();
     foldergrid.innerHTML = ""
     const filtersFolders = folders.filter(folder =>{
         const nameMatch = folder.name.toLowerCase().includes(search);
@@ -117,15 +125,17 @@ function renderfolders(){
         return nameMatch || linkMatch
     });
 
-    document.querySelector(".foldercount").textContent = `${filtersFolders.length}folders`
+    document.querySelector(".foldercount").textContent = `${filtersFolders.length} folders`
 
     filtersFolders.forEach(folder =>{
         const card = document.createElement("div");
         card.className = "folder-card"
         
-        card.innerHTML = `<button class = "remove-folder" tittle = "delete folder">*</buttomn>
-        <h2>${escapeHTML(folder.name)}<h2/>
-        <p>${(folder.links.length)} links</p>`
+        card.innerHTML = `
+        <button class = "remove-folder" title = "delete folder">×</button>
+        <h2>${escapeHTML(folder.name)}</h2>
+        <p>${(folder.links.length)} links</p>
+        `
         
         card.addEventListener("click", ()=>{
             activefolder = folder.id;
@@ -133,10 +143,10 @@ function renderfolders(){
             linkview.classList.remove("hidden")
             addLinkBtn.classList.remove("hidden")
             searchinput.value = "";
-            renderLinks()
+            renderlinks()
         })
 
-        card,querySelector(".remove-folder").addEventListener("click", (e)=>{
+        card.querySelector(".remove-folder").addEventListener("click", (e)=>{
             e.stopPropagation();
 
             const confrimdelete = confirm(`Delete"${folder.name}" and all its links?`)
@@ -144,8 +154,8 @@ function renderfolders(){
             if(!confrimdelete) return
              folders = folders.filter(item => item.id !== folder.id);
 
-             // saveData()
-        // renderfolders()
+             saveData()
+            renderfolders()
 
         })
         foldergrid.appendChild(card)
@@ -164,9 +174,9 @@ function renderlinks(){
         link.title.toLowerCase().includes(search) || link.url.toLowerCase().includes(search)
     )
 
-    document.querySelector(".search h1").textContent = folder.name + "."
+    document.querySelector(".section h1").textContent = folder.name + "."
 
-    document.getElementById("linkcount").textContent = `${filterlinks.length >0}`
+    document.getElementById("linkcount").textContent = `${filterlinks.length} links`
 
     filterlinks.forEach(link =>{
         const item = document.createElement("div")
@@ -180,14 +190,16 @@ function renderlinks(){
 
         item.querySelector(".remove-link").addEventListener("click",()=>{
             const confirmDelete = confirm(`remove "${link.title}"?`)
-
+            
             if(!confirmDelete) return;
             folder.links = folder.links.filter(savedLink => savedLink.id !== link.id)
-
-            // saveData()
-        // renderfolders()
+            
+            
+            saveData()
+            renderfolders()
         })
-
+        
+        linklist.appendChild(item)
     })
 }
 
@@ -198,9 +210,37 @@ function renderlinks(){
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
-        }))
+        })[char])
     }
 
+    document.getElementById("backBtn").addEventListener("click", ()=>{
+        addLinkBtn.classList.add("hidden")
+        activefolder = null;
+        folderview.classList.remove("hidden");
+        linkview.classList.add("hidden")
+        document.querySelector(".section h1").textContent = "Your Folders";
+        searchinput.value = "";
+        renderfolders()
+    })
+
+    searchinput.addEventListener("input",()=>{
+        if(activefolder === null){
+            renderfolders();
+        }else{
+            renderlinks()
+        }
+    })
+
+
+    modal.addEventListener("click", (e)=>{
+        if(e.target === modal){
+            closeModal()
+        }
+    })
+
+    modal.classList.add("hidden")
+    addLinkBtn.classList.add("hidden");
+    renderfolders()
 
 
 
