@@ -169,6 +169,11 @@ input{
     color: black;
 }
 
+.hidden {
+    display: none !important;
+}
+
+
 .folderfield, #linkfields label{
     display: block;
 
